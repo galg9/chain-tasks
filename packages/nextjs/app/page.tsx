@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type SyntheticEvent, useState } from "react";
 import { useAccount } from "wagmi";
 import { useScaffoldReadContract, useScaffoldWriteContract } from "~~/hooks/scaffold-eth";
 
@@ -40,7 +40,7 @@ const Home = () => {
       return true;
     }) ?? [];
 
-  const handleAddTask = async (event: FormEvent<HTMLFormElement>) => {
+  const handleAddTask = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const description = newTask.trim();
