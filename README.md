@@ -1,83 +1,191 @@
-# 🏗 Scaffold-ETH 2
+# ChainTasks — децентрализованный список задач
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+**ChainTasks** — децентрализованное веб-приложение для управления задачами на базе блокчейна Ethereum. Приложение позволяет создавать задачи и отмечать их выполнение, сохраняя информацию в смарт-контракте.
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+Проект разработан в рамках учебной дисциплины «Основы технологии блокчейн».
 
-> [!NOTE]
-> 🤖 Scaffold-ETH 2 is AI-ready! It has everything agents need to build on Ethereum. Check `.agents/`, `.claude/`, `.opencode` or `.cursor/` for more info.
+## Возможности
 
-⚙️ Built using NextJS, RainbowKit, Hardhat, Wagmi, Viem, and Typescript.
+- Создание новых задач.
+- Сохранение задач в блокчейне Ethereum.
+- Изменение статуса задачи: активная или выполненная.
+- Просмотр общего количества задач.
+- Отображение количества выполненных и оставшихся задач.
+- Визуализация прогресса выполнения.
+- Фильтрация задач по статусу.
+- Подключение криптовалютного кошелька MetaMask.
+- Взаимодействие с блокчейном через смарт-контракт.
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+## Используемые технологии
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+| Технология | Назначение |
+|---|---|
+| Solidity | Разработка смарт-контракта |
+| Ethereum | Блокчейн-платформа |
+| Hardhat 3 | Компиляция, тестирование и развёртывание контрактов |
+| Rocketh | Скрипты развёртывания |
+| Next.js | Веб-интерфейс |
+| React | Создание пользовательского интерфейса |
+| TypeScript | Типизация приложения |
+| Scaffold-ETH 2 | Инструменты интеграции фронтенда и блокчейна |
+| Wagmi / Viem | Взаимодействие с Ethereum |
+| RainbowKit | Подключение криптовалютного кошелька |
+| MetaMask | Пользовательский Ethereum-кошелёк |
+| Yarn | Управление зависимостями |
 
-## Requirements
+## Архитектура проекта
 
-Before you begin, you need to install the following tools:
+Проект состоит из двух основных частей:
 
-- [Node (>= v22.13.0)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
+**1. Смарт-контракт (Backend)**
 
-## Quickstart
+Расположен в `packages/hardhat`.
 
-To get started with Scaffold-ETH 2, follow the steps below:
+Основной файл: `contracts/TodoList.sol`.
 
-1. Install dependencies if it was skipped in CLI:
+Контракт реализует следующие функции:
 
+- `addTask(string)` — добавление новой задачи.
+- `getTasks()` — получение списка задач.
+- `setCompleted(uint256, bool)` — изменение статуса задачи.
+- `getTaskCount()` — получение количества задач.
+
+Каждая задача содержит:
+- уникальный идентификатор;
+- текстовое описание;
+- статус выполнения;
+- адрес создателя.
+
+**2. Веб-интерфейс (Frontend)**
+
+Расположен в `packages/nextjs`.
+
+Пользовательский интерфейс позволяет взаимодействовать со смарт-контрактом через подключённый Ethereum-кошелёк. Операции изменения данных выполняются посредством блокчейн-транзакций.
+
+## Структура проекта
+
+```text
+chain-tasks/
+├── packages/
+│   ├── hardhat/
+│   │   ├── contracts/
+│   │   │   └── TodoList.sol
+│   │   ├── deploy/
+│   │   │   └── 01_deploy_todo.ts
+│   │   └── test/
+│   │       └── TodoList.ts
+│   │
+│   └── nextjs/
+│       ├── app/
+│       │   └── page.tsx
+│       ├── contracts/
+│       │   └── deployedContracts.ts
+│       └── scaffold.config.ts
+│
+├── package.json
+├── yarn.lock
+└── README.md
 ```
-cd my-dapp-example
+
+## Требования
+
+Для запуска проекта необходимы:
+
+- Node.js версии 22.13.0 или выше.
+- Yarn 4.
+- Git.
+- MetaMask (для взаимодействия с приложением через кошелёк).
+
+## Установка и запуск
+
+### 1. Клонирование проекта
+
+```bash
+git clone https://github.com/ВАШ_ЛОГИН/chain-tasks.git
+cd chain-tasks
+```
+
+### 2. Установка зависимостей
+
+```bash
 yarn install
 ```
 
-2. Run a local network in the first terminal:
+### 3. Запуск локального блокчейна
 
-```
+В первом терминале из корневой папки проекта:
+
+```bash
 yarn chain
 ```
 
-This command starts a local Ethereum network using Hardhat. The network runs on your local machine and can be used for testing and development. You can customize the network configuration in `packages/hardhat/hardhat.config.ts`.
+Команда запускает локальную Ethereum-сеть Hardhat.
 
-3. On a second terminal, deploy the test contract:
+Не закрывайте этот терминал во время работы приложения.
 
-```
+### 4. Развёртывание смарт-контракта
+
+Во втором терминале из корневой папки проекта:
+
+```bash
 yarn deploy
 ```
 
-This command deploys a test smart contract to the local network. The contract is located in `packages/hardhat/contracts` and can be modified to suit your needs. The `yarn deploy` command uses the deploy script located in `packages/hardhat/deploy` to deploy the contract to the network. You can also customize the deploy script.
+После развёртывания адрес и ABI контракта автоматически обновляются в файле `packages/nextjs/contracts/deployedContracts.ts`.
 
-4. On a third terminal, start your NextJS app:
+### 5. Запуск веб-приложения
 
-```
+В третьем терминале:
+
+```bash
 yarn start
 ```
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
+Откройте приложение в браузере:
 
-Run smart contract test with `yarn hardhat:test`
+http://localhost:3000
 
-- Edit your smart contracts in `packages/hardhat/contracts`
-- Edit your frontend homepage at `packages/nextjs/app/page.tsx`. For guidance on [routing](https://nextjs.org/docs/app/building-your-application/routing/defining-routes) and configuring [pages/layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts) checkout the Next.js documentation.
-- Edit your deployment scripts in `packages/hardhat/deploy`
+## Настройка MetaMask
 
+Для подключения к локальной сети Hardhat добавьте в MetaMask пользовательскую сеть со следующими параметрами:
 
-## Documentation
+| Параметр | Значение |
+|---|---|
+| Название сети | Hardhat Local |
+| RPC URL | `http://127.0.0.1:8545` |
+| Chain ID | `31337` |
+| Валюта | ETH |
 
-Visit our [docs](https://docs.scaffoldeth.io) to learn how to start building with Scaffold-ETH 2.
+Для локального тестирования можно использовать один из тестовых аккаунтов Hardhat. Приватные ключи тестовых аккаунтов предназначены только для локальной разработки. Не используйте их в реальных сетях и не публикуйте секретные ключи.
 
-To know more about its features, check out our [website](https://scaffoldeth.io).
+**Важно:** локальная сеть Hardhat является тестовой. При перезапуске сети её состояние сбрасывается, поэтому для новой сессии может потребоваться повторное развёртывание контракта.
 
-## Contributing to Scaffold-ETH 2
+## Тестирование
 
-We welcome contributions to Scaffold-ETH 2!
+Для запуска автоматических тестов смарт-контракта выполните:
 
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
+```bash
+yarn test
+```
+
+Тесты проверяют:
+
+- успешное добавление задачи;
+- запрет добавления пустой задачи;
+- изменение статуса выполнения;
+- обработку обращения к несуществующей задаче;
+- корректный подсчёт количества задач.
+
+В текущей версии проекта успешно проходят 7 тестов, включая тесты стандартного демонстрационного контракта Scaffold-ETH 2.
+
+## Автор проекта
+
+**Галкин Григорий Михайлович**
+
+Группа: **РИ-430935**
+
+Учебный проект по дисциплине «Основы технологии блокчейн».
+
+## Лицензия
+
+Проект создан в учебных целях. Основа проекта — Scaffold-ETH 2. Условия использования исходного шаблона определяются его лицензией.
